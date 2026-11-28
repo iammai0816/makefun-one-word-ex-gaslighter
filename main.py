@@ -28,6 +28,13 @@ def main() -> None:
     with open(path, "w", encoding="utf-8") as f:
         f.write(WORD)
 
+    # Verify by reading it back: the file must hold exactly the entry word,
+    # no trailing newline, no extra bytes.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == WORD, f"entry.txt mismatch: {written!r} != {WORD!r}"
+    assert len(written) == len(WORD) == 10
+
 
 if __name__ == "__main__":
     main()
